@@ -22,7 +22,7 @@ if __name__ == "__main__":
     capital_gains_df = pd.DataFrame(index=["Příjmy", "Výdaje", "Základ daně"])
     capital_gains_df.to_csv('capital_gains.csv', index=True)
 
-    scripts = ["ibkr.py", "etoro.py", "patria.py", "trading.py"]
+    scripts = ["ibkr.py", "etoro.py", "patria.py", "trading.py", "ibkr_2.py"]
 
     for script in scripts:
         run_script(script)

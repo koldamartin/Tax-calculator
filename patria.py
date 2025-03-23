@@ -8,8 +8,8 @@ ROWS_TO_DROP_BOTTOM_CAP = 9
 # DIVIDEND EXCEL
 ROWS_TO_DROP_TOP_DIV = 5
 ROWS_TO_DROP_BOTTOM_DIV = 2
-csv_export_divi = "11899766_2023_DIVIDENDY (1).XLSX"
-csv_export_cap = "11899766_2023_KALKULACE 1.XLSX"
+csv_export_divi = "11899766_2024_DIVIDENDY.XLSX"
+csv_export_cap = "11899766_2024_KALKULACE.XLSX"
 #####
 
 final_df = pd.read_csv("final_taxes.csv", index_col=0)

@@ -2,7 +2,7 @@ import pandas as pd
 from countries_list import countries_data, currencies_data
 
 #####
-df = pd.read_csv("2023_trading212_tax_report.csv")
+df = pd.read_csv("trading-2024.csv")
 #####
 
 final_df = pd.read_csv("final_taxes.csv", index_col=0)

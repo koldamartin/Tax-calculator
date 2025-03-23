@@ -2,14 +2,14 @@ import pandas as pd
 from countries_list import countries_data, currencies_data, countries_full
 
 #####
-CAP_TOP_ROWS_TO_DROP = 313
-CAP_BOTTOM_ROWS_TO_DROP = 406
-ROWS_TO_DROP_3YEARS = [13,19,20]
-DIVI_TOP_ROWS_TO_DROP = 540
-DIVI_BOTTOM_ROWS_TO_DROP = 632
-TAX_TOP_ROWS_TO_DROP = 631
-TAX_BOTTOM_ROWS_TO_DROP = 701
-csv_export = "U6484043_2023_2023.csv"
+CAP_TOP_ROWS_TO_DROP = 235
+CAP_BOTTOM_ROWS_TO_DROP = 263
+ROWS_TO_DROP_3YEARS = [1,3]
+DIVI_TOP_ROWS_TO_DROP = 398
+DIVI_BOTTOM_ROWS_TO_DROP = 487
+TAX_TOP_ROWS_TO_DROP = 488
+TAX_BOTTOM_ROWS_TO_DROP = 605
+csv_export = "U6484043_2024_2024.csv"
 #####
 
 
@@ -36,6 +36,8 @@ df_cap = df_cap.dropna() # Drop rows with NaN values
 df_cap.columns = df_cap.iloc[0] # Assigning the first row values as column names
 df_cap = df_cap.drop(df_cap.index[0]) # Dropping the first row as it's now column names
 df_cap = df_cap.drop(columns='Code')
+# Remove commas from the "Quantity" column
+df_cap['Quantity'] = df_cap['Quantity'].str.replace(',', '')
 # Converting datatype of last 8 columns to float
 df_cap[df_cap.columns[-8:]] = df_cap[df_cap.columns[-8:]].astype(float)
 
@@ -79,6 +81,7 @@ def paragraph10():
 
 # Clean dividends csv
 df_divi = process_file(csv_export, first_row=DIVI_TOP_ROWS_TO_DROP, last_row=DIVI_BOTTOM_ROWS_TO_DROP)
+df_divi = df_divi.iloc[:, :-1]
 df_divi = df_divi.dropna() # Drop rows with NaN values
 df_divi = df_divi.drop(df_divi.index[0])
 df_divi['ISIN'] = df_divi['Description'].apply(get_isin) # Get isin

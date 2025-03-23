@@ -2,8 +2,8 @@ import pandas as pd
 from countries_list import countries_data, currencies_data, USD_UFX
 
 #####
-df = pd.read_excel("etoro-account-statement-1-1-2023-12-31-2023.xlsx", sheet_name='Closed Positions')
-df_divi = pd.read_excel("etoro-account-statement-1-1-2023-12-31-2023.xlsx", sheet_name='Dividends')
+df = pd.read_excel("etoro-account-statement-1-1-2024-12-31-2024.xlsx", sheet_name='Closed Positions')
+df_divi = pd.read_excel("etoro-account-statement-1-1-2024-12-31-2024.xlsx", sheet_name='Dividends')
 #####
 
 final_df = pd.read_csv("final_taxes.csv", index_col=0)
