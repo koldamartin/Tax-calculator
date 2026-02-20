@@ -2,14 +2,14 @@ import pandas as pd
 from countries_list import countries_data, currencies_data, countries_full
 
 #####
-CAP_TOP_ROWS_TO_DROP = 235
-CAP_BOTTOM_ROWS_TO_DROP = 263
-ROWS_TO_DROP_3YEARS = [1,3]
-DIVI_TOP_ROWS_TO_DROP = 398
-DIVI_BOTTOM_ROWS_TO_DROP = 487
-TAX_TOP_ROWS_TO_DROP = 488
-TAX_BOTTOM_ROWS_TO_DROP = 605
-csv_export = "U6484043_2024_2024.csv"
+CAP_TOP_ROWS_TO_DROP = 280
+CAP_BOTTOM_ROWS_TO_DROP = 375
+ROWS_TO_DROP_3YEARS = [9,25]
+DIVI_TOP_ROWS_TO_DROP = 406
+DIVI_BOTTOM_ROWS_TO_DROP = 515
+TAX_TOP_ROWS_TO_DROP = 514
+TAX_BOTTOM_ROWS_TO_DROP = 614
+csv_export = "U16484043_2025_2025.csv"
 #####
 
 
@@ -35,11 +35,16 @@ df_cap = df_cap.reset_index()
 df_cap = df_cap.dropna() # Drop rows with NaN values
 df_cap.columns = df_cap.iloc[0] # Assigning the first row values as column names
 df_cap = df_cap.drop(df_cap.index[0]) # Dropping the first row as it's now column names
+# Filter out rows that are just headers or sub-headers
+df_cap = df_cap[df_cap['Header'] == 'Data']
+
 df_cap = df_cap.drop(columns='Code')
 # Remove commas from the "Quantity" column
 df_cap['Quantity'] = df_cap['Quantity'].str.replace(',', '')
-# Converting datatype of last 8 columns to float
-df_cap[df_cap.columns[-8:]] = df_cap[df_cap.columns[-8:]].astype(float)
+
+# Converting numeric columns to float - using a more specific selection to avoid errors
+cols_to_fix = ['Quantity', 'T. Price', 'C. Price', 'Proceeds', 'Comm/Fee', 'Basis', 'Realized P/L', 'MTM P/L']
+df_cap[cols_to_fix] = df_cap[cols_to_fix].astype(float)
 
 # New DataFrame where Quantity is less than or equal to 0
 df_sells = df_cap[df_cap["Quantity"] <= 0]

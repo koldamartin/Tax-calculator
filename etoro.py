@@ -2,8 +2,8 @@ import pandas as pd
 from countries_list import countries_data, currencies_data, USD_UFX
 
 #####
-df = pd.read_excel("etoro-account-statement-1-1-2024-12-31-2024.xlsx", sheet_name='Closed Positions')
-df_divi = pd.read_excel("etoro-account-statement-1-1-2024-12-31-2024.xlsx", sheet_name='Dividends')
+df = pd.read_excel("etoro-account-statement-1-1-2025-12-31-2025.xlsx", sheet_name='Closed Positions')
+df_divi = pd.read_excel("etoro-account-statement-1-1-2025-12-31-2025.xlsx", sheet_name='Dividends')
 #####
 
 final_df = pd.read_csv("final_taxes.csv", index_col=0)
@@ -16,10 +16,12 @@ def paragraph10():
     # calculate the difference in years and check if it's more than 3
     df['Open Date'] = pd.to_datetime(df['Open Date'])
     df['Close Date'] = pd.to_datetime(df['Close Date'])
-    df['Over_A_Year'] = df.apply(lambda row: (row['Close Date'] - row['Open Date']) / pd.Timedelta(days=365) > 3, axis=1)
+    
+    # Vectorized calculation: subtract dates and compare to a Timedelta
+    df['Over_A_Year'] = (df['Close Date'] - df['Open Date']) > pd.Timedelta(days=3 * 365.25)
 
-    # Drop all rows where 'Over_A_Year is True
-    dropped_rows = df[df['Over_A_Year']==True]
+    # Drop all rows where 'Over_A_Year' is True
+    dropped_rows = df[df['Over_A_Year'] == True]
 
     # Drop these row indices from the DataFrame
     df.drop(dropped_rows.index, inplace=True)

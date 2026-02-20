@@ -2,7 +2,7 @@ import pandas as pd
 from countries_list import countries_data, currencies_data
 
 #####
-df = pd.read_csv("trading-2024.csv")
+df = pd.read_csv("trading212_2025.csv")
 #####
 
 final_df = pd.read_csv("final_taxes.csv", index_col=0)
@@ -16,7 +16,7 @@ df["Action"].replace("Dividend (Dividend)", "Dividend (Ordinary)", inplace=True)
 
 def profit(currency):
     #Check if the "Market sell row in Action column exists. If not return 0
-    if df["Action"].str.contains("Market sell").any():
+    if "Result" in df.columns and df["Action"].str.contains("Market sell").any():
     #Filter the dataframe to only include rows with the currency name and the "Market sell" action
         sells_data = df.loc[(df["Currency (Price / share)"] == currency) & (~df["Result"].isnull())]
         sells = sells_data["Result"]
@@ -26,10 +26,13 @@ def profit(currency):
         return 0
 
 def income(currency):
-    income_data = df.loc[(df["Currency (Price / share)"] == currency) & (~df["Result"].isnull())]
-    income = income_data["Total"]
-    exchange_rate = pd.to_numeric(income_data["Exchange rate"])
-    return (income * exchange_rate).sum()
+    if "Result" in df.columns and df["Action"].str.contains("Market sell").any():
+        income_data = df.loc[(df["Currency (Price / share)"] == currency) & (~df["Result"].isnull())]
+        income = income_data["Total"]
+        exchange_rate = pd.to_numeric(income_data["Exchange rate"])
+        return (income * exchange_rate).sum()
+    else:
+        return 0
 
 def paragraph10():
     total_income = 0
